@@ -45,6 +45,10 @@ Flower Classification with TPUs: mean score over six backbones (ResNet50/101/152
 | 331×331 | 0.682 | **0.698** | 0.690 | 0.688 | 0.688 | 0.693 |
 | 224×224 | 0.637 | 0.636 | 0.632 | 0.640 | **0.640** | 0.638 |
 
+![Change in mean score versus the 3x3 baseline for five multi-filter variants at three image sizes](figures/gain_by_image_size.png)
+
+![Score of baseline, 75-20-5 and decreasing structure for six backbones at 512x512](figures/backbones_512.png)
+
 - Gains appear at the larger image sizes, up to about 5 points for a single model. At 224×224 the means are close to the baseline.
 - On ISIC 2018 at 224×224, the preprint reports a mean of 0.784 for 75-20-5 against 0.771 for the baseline.
 - DenseNet was more stable than ResNet, and DenseNet201 had the best mean on the flower dataset.
@@ -79,7 +83,8 @@ model = replace_3x3_convs(base, ratios=(0.75, 0.20, 0.05), decreasing=True)
 | [`code/multi_filter_layer.py`](code/multi_filter_layer.py) | Reusable layer and model conversion |
 | [`code/analysis/`](code/analysis) | Parameter-increase analysis for both structures |
 | [`code/structure/`](code/structure) | Example training notebook (DenseNet169, TPU) |
-| [`code/results/`](code/results) | Raw flower results and their plots |
+| [`code/results/`](code/results) | Raw flower results, analysis notebook and `make_plots.py` |
+| [`figures/`](figures) | README figures |
 
 ## Earlier work
 
