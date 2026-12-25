@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the article below."
+title: "Multi-Filter CNN Layer"
+authors:
+  - family-names: Aboukhair
+    given-names: Mohamed
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/MohmedAAK/Multi-filter-layer"
+preferred-citation:
+  type: article
+  title: "A pilot study of novel multi-filter CNN layer"
+  authors:
+    - family-names: Aboukhair
+      given-names: Mohamed
+    - family-names: Koura
+      given-names: Abdelrahim
+    - family-names: Kayed
+      given-names: Mohammed
+  journal: "Network: Computation in Neural Systems"
+  volume: 37
+  issue: "1"
+  start: 98
+  end: 119
+  year: 2024
+  doi: "10.1080/0954898X.2024.2434487"
