@@ -84,8 +84,41 @@ def per_backbone(df):
     save(fig, "backbones_512.png")
 
 
+def filter_size_studies():
+    """Table 8 of the filter-size study: largest image used and the verdict."""
+    studies = [  # (study, largest image (width, height), supports larger filters)
+        ("Poma et al. 2020, Cropped Yale", (640, 480), True),
+        ("Ozturk et al. 2018, CAMELYON17", (128, 128), True),
+        ("Camgözlü & Kutlu 2021, Mendeley", (132, 100), False),
+        ("Ahmed & Karim 2020, KTH", (96, 96), False),
+        ("Khanday et al. 2021, CIFAR-10 / Fashion-MNIST", (32, 32), False),
+        ("Khanday & Dadvandipour 2020, MNIST", (28, 28), False),
+    ]
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    y = np.arange(len(studies))[::-1]
+    ax.hlines(y, 500, [w * h for _, (w, h), _ in studies], color=GRID, linewidth=2, zorder=1)
+    for supports, color, marker, label in [(True, COLORS[0], "D", "Supports larger filters"),
+                                           (False, COLORS[1], "o", "Against larger filters")]:
+        rows = [(p, s[1][0] * s[1][1]) for p, s in zip(y, studies) if s[2] == supports]
+        ax.scatter([r[1] for r in rows], [r[0] for r in rows], s=90, color=color,
+                   marker=marker, label=label, zorder=2)
+    for p, (_, (w, h), _) in zip(y, studies):
+        ax.text(w * h * 1.25, p, f"{w}×{h}", va="center", fontsize=10)
+    ax.set_yticks(y, [s[0] for s in studies])
+    ax.set_xscale("log")
+    ax.set_xlim(500, 1_500_000)
+    ax.set_xlabel("Pixels in the largest image used (log scale)")
+    ax.spines["bottom"].set_visible(False)
+    ax.xaxis.grid(True, color=GRID)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0, which="both")
+    ax.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.4, 1.12))
+    ax.set_title("Six filter-size studies: image size and verdict", loc="left", pad=34)
+    save(fig, "filter_size_studies.png")
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     data = pd.read_csv(HERE / "filter research - all flower.csv")
     change_vs_baseline(data)
     per_backbone(data)
+    filter_size_studies()
